@@ -222,6 +222,21 @@
         #flashBtn:hover { background-color: rgba(0, 0, 0, 0.7); }
         #flashBtn.flash-on { background-color: #f59e0b; color: #78350f; border-color: #f59e0b; }
 
+        /* Error Container inside Scanner */
+        #scanner-error-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            z-index: 10003;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
         .truncate-on-mobile {
             max-width: none;
             overflow: visible;
@@ -418,7 +433,7 @@
             <!-- Panel Admin (Included in Scan View) -->
             <div id="adminPanel" class="space-y-4 pt-4 border-t border-slate-200 hidden">
                 <h2 class="text-lg font-semibold text-cyan-600 flex items-center gap-2">
-                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m-3.742 0l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03M12 19.235M12 19.235M12 19.235M12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6zM12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6z" /></svg>
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m-3.742 0l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03M12 19.235M12 19.235M12 19.235M12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6zM12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6z" /></svg>
                     Panel Admin: Daftarkan Pengguna Baru
                 </h2>
                 <div id="registerStatus" class="text-center p-3 rounded-lg text-sm font-medium transition-opacity duration-300 opacity-0"></div>
@@ -586,7 +601,6 @@
     </div>
 
     <!-- Scanner Modal (FULL SCREEN) -->
-    <!-- PERBAIKAN: Menambahkan flex-col di sini, karena dihapus dari CSS -->
     <div id="scanner-container" class="fixed inset-0 bg-black hidden flex-col">
         <!-- Frame Visual di Tengah Layar -->
         <div class="scan-frame">
@@ -595,6 +609,19 @@
 
         <!-- Floating Controls -->
         <div id="scan-feedback" class=""></div>
+        
+        <!-- Error Message Container (Baru) -->
+        <div id="scanner-error-container" class="hidden">
+            <svg class="mx-auto h-12 w-12 text-red-500 mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+            <h3 class="text-lg font-bold text-gray-900 mb-1">Gagal Mengakses Kamera</h3>
+            <p id="scanner-error-msg" class="text-sm text-gray-600 mb-4">Pastikan Anda mengizinkan akses kamera.</p>
+            <button onclick="retryScanner()" class="bg-cyan-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-cyan-600 transition">
+                Coba Lagi
+            </button>
+        </div>
+
         <button id="flashBtn" class="hidden" title="Toggle Flash">
             <svg id="flash-icon-off" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
@@ -699,6 +726,8 @@
         const flashIconOn = document.getElementById('flash-icon-on'); 
         const flashIconOff = document.getElementById('flash-icon-off'); 
         const installAppBtn = document.getElementById('installAppBtn');
+        const scannerErrorContainer = document.getElementById('scanner-error-container');
+        const scannerErrorMsg = document.getElementById('scanner-error-msg');
         
         // --- Navigation Elements ---
         const viewScan = document.getElementById('view-scan');
@@ -847,7 +876,19 @@
         navScan.addEventListener('click', () => switchTab('scan'));
         navHasil.addEventListener('click', () => switchTab('hasil'));
 
+        // Fungsi Global untuk tombol Retry di HTML
+        window.retryScanner = function() {
+            scannerErrorContainer.classList.add('hidden');
+            isScannerBusy = false;
+            startScanner();
+        };
+
         function initializeApp() {
+            // Cek HTTPS di awal
+            if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+                alert("PERINGATAN: Aplikasi ini harus dijalankan di HTTPS agar kamera berfungsi.");
+            }
+
             populateEkspedisiFilter(); 
             const storedUser = localStorage.getItem('resiAppUser');
             if (storedUser) {
@@ -1098,6 +1139,7 @@
         async function startScanner() {
             if (isScannerBusy) return;
             isScannerBusy = true;
+            scannerErrorContainer.classList.add('hidden'); // Sembunyikan error lama
             initAudioContext(); // Make sure audio is ready
 
             scannerContainer.classList.remove('hidden');
@@ -1126,7 +1168,7 @@
             try {
                 html5QrCode = new Html5Qrcode("reader");
             } catch (e) {
-                showStatus("Error Scanner Lib", "error");
+                showScannerError("Gagal inisialisasi library scanner.");
                 isScannerBusy = false;
                 return;
             }
@@ -1171,70 +1213,87 @@
                 aspectRatio: 1.0 
             };
             
-            // Wrap start in a retry logic
-            const attemptStart = async (retryCount = 0, useBasicConfig = false) => {
-                // Konfigurasi Kamera:
-                // 1. Mode "Smart Fallback": Coba resolusi tinggi (ideal) dulu.
-                // 2. Jika gagal (error Overconstrained), otomatis ganti ke config basic.
-                let currentCameraConfig = useBasicConfig 
-                    ? { facingMode: "environment" } // Basic: Biarkan browser yang atur
-                    : { 
-                        facingMode: "environment",
-                        width: { ideal: 1920 }, // Minta HD, tapi jangan paksa (no min/max)
-                        height: { ideal: 1080 } 
-                      };
+            // Simplifikasi config awal agar lolos validasi library (Key hanya 1: facingMode)
+            const cameraConfig = { facingMode: "environment" };
 
+            // Wrap start in a retry logic
+            const attemptStart = async (retryCount = 0) => {
                 try {
-                    await html5QrCode.start(currentCameraConfig, config, qrCodeSuccessCallback);
+                    await html5QrCode.start(cameraConfig, config, qrCodeSuccessCallback);
                     
-                    // Success block: Coba aktifkan fitur tambahan jika didukung
+                    // POST-START OPTIMIZATION:
+                    // Upgrade kualitas kamera SETELAH jalan untuk bypass validasi awal library
                     try {
                         const track = html5QrCode.getRunningTrack();
                         if (track) {
-                            // Cek Flash
-                            if (track.getCapabilities().torch) {
+                            const capabilities = track.getCapabilities();
+                            const constraints = {};
+                            
+                            // 1. Force Torch/Flash Button Visibility
+                            if (capabilities.torch) {
                                 flashBtn.classList.remove('hidden');
                             }
-                            // Cek Fokus: Apply focusMode continuous jika belum aktif
-                            // Ini dilakukan SETELAH kamera jalan agar tidak crash di awal
-                            const capabilities = track.getCapabilities();
+
+                            // 2. Upgrade Resolution (Coba Full HD)
+                            if (capabilities.width && capabilities.height) {
+                                constraints.width = { ideal: 1920 };
+                                constraints.height = { ideal: 1080 };
+                            }
+
+                            // 3. Force Focus Continuous (Agar tajam)
                             if (capabilities.focusMode && capabilities.focusMode.includes('continuous')) {
-                                await track.applyConstraints({
-                                    advanced: [{ focusMode: "continuous" }]
-                                }).catch(e => console.log("Focus apply failed (non-fatal)", e));
+                                if (!constraints.advanced) constraints.advanced = [];
+                                constraints.advanced.push({ focusMode: "continuous" });
+                            }
+
+                            // Terapkan constraint tambahan langsung ke track
+                            if (Object.keys(constraints).length > 0) {
+                                await track.applyConstraints(constraints)
+                                    .catch(e => console.log("Resolution/Focus upgrade failed (non-fatal):", e));
                             }
                         }
-                    } catch(e) {}
+                    } catch(e) {
+                        console.log("Post-start optimization error:", e);
+                    }
                     
                     isScannerBusy = false;
 
                 } catch (err) {
                     console.error(`Start attempt ${retryCount} failed:`, err);
 
-                    const isOverconstrained = err.name === 'OverconstrainedError' || err.message?.includes('OverconstrainedError');
-                    const isNotReadable = err.name === 'NotReadableError' || err.message?.includes('NotReadableError');
-
-                    // Skenario 1: Kamera HP menolak resolusi tinggi -> Coba Basic Config
-                    if (isOverconstrained && !useBasicConfig) {
-                         console.log("Kamera menolak HD, beralih ke mode standar...");
-                         return attemptStart(retryCount, true);
-                    }
-
-                    // Skenario 2: Kamera sibuk (NotReadable) -> Tunggu dan Coba Lagi
-                    if (isNotReadable && retryCount < 2) {
+                    // Check for NotReadableError (Camera busy/in use)
+                    // Retry up to 3 times
+                    if ((err.name === 'NotReadableError' || err.message?.includes('NotReadableError')) && retryCount < 2) {
                         showStatus(`Kamera sibuk, mencoba lagi (${retryCount + 1}/3)...`, "loading");
-                        await new Promise(r => setTimeout(r, 1500)); 
-                        return attemptStart(retryCount + 1, useBasicConfig);
+                        await new Promise(r => setTimeout(r, 1500)); // Wait longer
+                        return attemptStart(retryCount + 1);
                     }
 
-                    // Jika gagal total setelah semua usaha:
-                    showStatus(`Gagal akses kamera: ${err.message || "Izin ditolak atau error sistem"}.`, "error");
-                    stopScanner();
+                    // JIKA GAGAL TOTAL: Jangan tutup scanner! Tampilkan error di layar.
+                    let errorText = "Gagal akses kamera.";
+                    if (err.name === 'NotAllowedError') {
+                        errorText = "Izin kamera ditolak. Silakan izinkan di pengaturan.";
+                    } else if (err.name === 'NotFoundError') {
+                        errorText = "Kamera tidak ditemukan.";
+                    } else if (err.name === 'NotReadableError') {
+                        errorText = "Kamera sedang digunakan aplikasi lain.";
+                    } else if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
+                        errorText = "Kamera butuh koneksi HTTPS.";
+                    }
+
+                    showScannerError(errorText);
+                    // stopScanner(); // HAPUS INI agar modal tidak tertutup
                     isScannerBusy = false;
                 }
             };
 
             attemptStart();
+        }
+
+        // Fungsi baru untuk menampilkan error di dalam modal scanner
+        function showScannerError(msg) {
+            scannerErrorMsg.textContent = msg;
+            scannerErrorContainer.classList.remove('hidden');
         }
 
         async function stopScanner() {
@@ -1253,12 +1312,13 @@
                     
                     html5QrCode.clear();
                 } catch (err) {
-                    console.error("Stop error wrapper:", err);
+                    console.warn("Stop routine warning:", err); // Warn instead of error
                 }
                 html5QrCode = null;
             }
             scannerContainer.classList.add('hidden');
             scannerContainer.classList.remove('flex');
+            scannerErrorContainer.classList.add('hidden'); // Reset error
             isScannerBusy = false;
         }
 
