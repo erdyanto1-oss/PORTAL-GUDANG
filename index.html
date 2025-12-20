@@ -27,12 +27,12 @@
     <meta name="apple-mobile-web-app-title" content="Dispatch">
     <meta name="theme-color" content="#06b6d4">
     
-    <!-- Icons -->
+    <!-- Icons (Mengarah ke URL placeholder yang sama dengan manifest) -->
     <link rel="apple-touch-icon" href="https://placehold.co/192x192/06b6d4/ffffff?text=DND">
     <link rel="icon" type="image/png" href="https://placehold.co/192x192/06b6d4/ffffff?text=DND">
 
-    <!-- Manifest JSON -->
-    <link rel="manifest" href='data:application/manifest+json;base64,ewogICJuYW1lIjogIkRpc3BhdGNoIE5hc2hpciBEZXBvayIsCiAgInNob3J0X25hbWUiOiAiRGlzcGF0Y2giLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsCiAgInRoZW1lX2NvbG9yIjogIiMwNmI2ZDQiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJodHRwczovL3BsYWNlaG9sZC5jby8xOTJ4MTkyLzA2YjZkNC9mZmZmZmY/dGV4dD1ETkQiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0sCiAgICB7CiAgICAgICInNyYyI6ICJodHRwczovL3BsYWNlaG9sZC5jby8xNDR4MTQ0LzA2YjZkNC9mZmZmZmY/dGV4dD1ETkQiLAogICAgICAic2l6ZXMiOiAiMTQ0eDE0NCIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0KICBdCn0='>
+    <!-- Manifest JSON (PENTING: Mengarah ke file manifest.json yang baru dibuat) -->
+    <link rel="manifest" href="./manifest.json">
     
     <style>
         body { 
@@ -136,8 +136,6 @@
             pointer-events: none;
         }
         
-        /* NOTE: .scan-frame sudah dihapus untuk menghilangkan tampilan ganda */
-
         @keyframes scan-laser {
             0% { top: 10%; opacity: 0; }
             20% { opacity: 1; }
@@ -246,25 +244,13 @@
             position: sticky;
             top: 0;
             z-index: 40;
-            
-            /* Gradient Background sama dengan Nav Active */
             background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
             color: white;
-
-            /* Rounded Bottom Corners */
             border-bottom-left-radius: 1.5rem;
             border-bottom-right-radius: 1.5rem;
-            
-            /* 3D Shadows - Efek Timbul */
-            box-shadow: 
-                0 10px 25px -5px rgba(37, 99, 235, 0.4), 
-                0 8px 10px -6px rgba(0, 0, 0, 0.1);
-            
-            /* Compact Spacing */
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
             margin: -1rem -1rem 1.5rem -1rem; 
             padding: 1rem 1.5rem;
-            
-            /* Animation Pop Up */
             animation: headerPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
             transform-origin: top center;
         }
@@ -277,14 +263,8 @@
         }
 
         @keyframes headerPopIn {
-            0% { 
-                opacity: 0; 
-                transform: translateY(-20px) scale(0.95);
-            }
-            100% { 
-                opacity: 1; 
-                transform: translateY(0) scale(1);
-            }
+            0% { opacity: 0; transform: translateY(-20px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         /* Glassmorphism for Bottom Nav */
@@ -293,9 +273,7 @@
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 
-                0 10px 30px -5px rgba(6, 182, 212, 0.15), 
-                0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 10px 30px -5px rgba(6, 182, 212, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
 
         #bottomNav {
@@ -323,12 +301,10 @@
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            
             color: #64748b; 
             width: 100%;
             height: 3.5rem;
             border-radius: 1rem; 
-            
             transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); 
             -webkit-tap-highlight-color: transparent;
             font-weight: 600;
@@ -342,13 +318,7 @@
         .nav-item.active {
             background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
             color: white;
-            
-            box-shadow: 
-                0 6px 12px -2px rgba(6, 182, 212, 0.4), 
-                0 3px 6px -3px rgba(37, 99, 235, 0.3),
-                inset 0 1px 1px rgba(255, 255, 255, 0.4), 
-                inset 0 -2px 5px rgba(0, 0, 0, 0.1); 
-                
+            box-shadow: 0 6px 12px -2px rgba(6, 182, 212, 0.4), 0 3px 6px -3px rgba(37, 99, 235, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.4), inset 0 -2px 5px rgba(0, 0, 0, 0.1); 
             transform: translateY(-4px) scale(1.02);
         }
 
@@ -496,7 +466,7 @@
             <!-- Panel Admin (Included in Scan View) -->
             <div id="adminPanel" class="space-y-4 pt-4 border-t border-slate-200 hidden">
                 <h2 class="text-lg font-semibold text-cyan-600 flex items-center gap-2">
-                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m-3.742 0l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03M12 19.235M12 19.235M12 19.235M12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6zM12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6z" /></svg>
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m-3.742 0l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03M12 19.235M12 19.235M12 19.235M12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6zM12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6z" /></svg>
                     Panel Admin: Daftarkan Pengguna Baru
                 </h2>
                 <div id="registerStatus" class="text-center p-3 rounded-lg text-sm font-medium transition-opacity duration-300 opacity-0"></div>
@@ -2288,6 +2258,18 @@
             feedbackTimer = setTimeout(() => {
                 scanFeedbackEl.className = ''; 
             }, 2000); 
+        }
+
+        // --- REGISTER SERVICE WORKER (PWA) ---
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then((registration) => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    }, (err) => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
         }
         
         document.addEventListener('DOMContentLoaded', initializeApp);
