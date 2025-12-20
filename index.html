@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <!-- Viewport dioptimalkan untuk Aplikasi Mobile (No Zoom, Full Height, Cover Notch) -->
+    <!-- Viewport dioptimalkan untuk Aplikasi Mobile (No Zoom, Full Height) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     
     <title>Dispatch Nashir Depok</title>
@@ -31,8 +31,8 @@
     <link rel="apple-touch-icon" href="https://placehold.co/192x192/06b6d4/ffffff?text=DND">
     <link rel="icon" type="image/png" href="https://placehold.co/192x192/06b6d4/ffffff?text=DND">
 
-    <!-- Manifest JSON (Base64 encoded for portability) -->
-    <link rel="manifest" href='data:application/manifest+json;base64,ewogICJuYW1lIjogIkRpc3BhdGNoIE5hc2hpciBEZXBvayIsCiAgInNob3J0X25hbWUiOiAiRGlzcGF0Y2giLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsCiAgInRoZW1lX2NvbG9yIjogIiMwNmI2ZDQiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJodHRwczovL3BsYWNlaG9sZC5jby8xOTJ4MTkyLzA2YjZkNC9mZmZmZmY/dGV4dD1ETkQiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0sCiAgICB7CiAgICAgICInNyYyI6ICJodHRwczovL3BsYWNlaG9sZC5jby81MTJ4NTEyLzA2YjZkNC9mZmZmZmY/dGV4dD1ETkQiLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0KICBdCn0='>
+    <!-- Manifest JSON -->
+    <link rel="manifest" href='data:application/manifest+json;base64,ewogICJuYW1lIjogIkRpc3BhdGNoIE5hc2hpciBEZXBvayIsCiAgInNob3J0X25hbWUiOiAiRGlzcGF0Y2giLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2ZmZmZmZiIsCiAgInRoZW1lX2NvbG9yIjogIiMwNmI2ZDQiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJodHRwczovL3BsYWNlaG9sZC5jby8xOTJ4MTkyLzA2YjZkNC9mZmZmZmY/dGV4dD1ETkQiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0sCiAgICB7CiAgICAgICInNyYyI6ICJodHRwczovL3BsYWNlaG9sZC5jby8xNDR4MTQ0LzA2YjZkNC9mZmZmZmY/dGV4dD1ETkQiLAogICAgICAic2l6ZXMiOiAiMTQ0eDE0NCIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0KICBdCn0='>
     
     <style>
         body { 
@@ -136,46 +136,7 @@
             pointer-events: none;
         }
         
-        /* Panduan Visual Area Scan (Frame) */
-        .scan-frame {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 85%;
-            height: 250px; /* Tinggi disesuaikan agar persegi panjang */
-            border: 2px solid rgba(255, 255, 255, 0.5);
-            border-radius: 20px;
-            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.6); /* Gelapkan area luar */
-            z-index: 10000;
-            pointer-events: none;
-        }
-        
-        /* Sudut-sudut frame */
-        .scan-frame::before, .scan-frame::after {
-            content: '';
-            position: absolute;
-            width: 40px;
-            height: 40px;
-            border-color: #06b6d4; /* Warna Cyan */
-            border-style: solid;
-            border-width: 4px;
-        }
-        .scan-frame::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
-        .scan-frame::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
-        
-        .scan-frame-inner::before, .scan-frame-inner::after {
-            content: '';
-            position: absolute;
-            width: 40px;
-            height: 40px;
-            border-color: #06b6d4;
-            border-style: solid;
-            border-width: 4px;
-        }
-        .scan-frame-inner { width: 100%; height: 100%; position: absolute; top:0; left:0; }
-        .scan-frame-inner::before { top: -2px; right: -2px; border-left: 0; border-bottom: 0; }
-        .scan-frame-inner::after { bottom: -2px; left: -2px; border-right: 0; border-top: 0; }
+        /* NOTE: .scan-frame sudah dihapus untuk menghilangkan tampilan ganda */
 
         @keyframes scan-laser {
             0% { top: 10%; opacity: 0; }
@@ -193,7 +154,7 @@
             padding: 0.75rem 1.25rem;
             border-radius: 0.5rem;
             position: absolute; 
-            top: 4rem; 
+            top: 6rem; /* Turunkan sedikit agar tidak tertutup header */
             z-index: 10002;
             left: 50%;
             width: 90%;
@@ -204,7 +165,7 @@
 
         #flashBtn {
             position: absolute;
-            top: 2rem; 
+            top: 6rem; /* Turunkan sedikit */
             right: 2rem;
             z-index: 10002;
             background-color: rgba(0, 0, 0, 0.5);
@@ -278,54 +239,97 @@
         .sku-header { background-color: #e2e8f0; color: #334155; font-weight: 600; padding: 0.5rem; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem; font-size: 0.875rem; border-bottom: 1px solid #cbd5e1; display: flex; justify-content: space-between; align-items: center; }
         .resi-items-container { background-color: #ffffff; padding: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-        /* --- BOTTOM NAV MODERN 3D STYLES --- */
+        /* --- MODERN 3D HEADER & NAV STYLES --- */
+        
+        /* Header 3D Gradient Style */
+        #topHeader {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            
+            /* Gradient Background sama dengan Nav Active */
+            background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+            color: white;
+
+            /* Rounded Bottom Corners */
+            border-bottom-left-radius: 1.5rem;
+            border-bottom-right-radius: 1.5rem;
+            
+            /* 3D Shadows - Efek Timbul */
+            box-shadow: 
+                0 10px 25px -5px rgba(37, 99, 235, 0.4), 
+                0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            
+            /* Compact Spacing */
+            margin: -1rem -1rem 1.5rem -1rem; 
+            padding: 1rem 1.5rem;
+            
+            /* Animation Pop Up */
+            animation: headerPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            transform-origin: top center;
+        }
+
+        @media (min-width: 768px) {
+             #topHeader {
+                 margin: -2rem -2rem 2rem -2rem;
+                 padding: 1.25rem 2rem;
+             }
+        }
+
+        @keyframes headerPopIn {
+            0% { 
+                opacity: 0; 
+                transform: translateY(-20px) scale(0.95);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Glassmorphism for Bottom Nav */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 
+                0 10px 30px -5px rgba(6, 182, 212, 0.15), 
+                0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
         #bottomNav {
-            /* Positioning & Layout */
             padding-bottom: env(safe-area-inset-bottom);
             position: fixed;
-            bottom: 1.5rem; /* Melayang dari bawah */
+            bottom: 1.5rem; 
             left: 50%;
             transform: translateX(-50%);
             width: 90%;
             max-width: 400px;
             height: auto;
-            
-            /* Glassmorphism Effect */
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            border-radius: 1.5rem; /* Rounded-2xl */
-            
-            /* Depth & Shadow */
-            box-shadow: 
-                0 10px 30px -5px rgba(6, 182, 212, 0.15), 
-                0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            
+            border-radius: 1.5rem; 
             z-index: 50;
-            display: none; /* hidden by default, toggled by JS */
+            display: none; 
             padding: 0.5rem;
             gap: 0.75rem;
         }
 
-        #bottomNav.flex {
-            display: flex;
-        }
+        #bottomNav.flex { display: flex; }
 
         /* Base Nav Item Style */
         .nav-item {
             display: flex;
-            flex-direction: row; /* Icon & Text side-by-side */
+            flex-direction: row; 
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
             
-            color: #64748b; /* slate-500 */
+            color: #64748b; 
             width: 100%;
             height: 3.5rem;
-            border-radius: 1rem; /* rounded-xl */
+            border-radius: 1rem; 
             
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); /* Bouncy effect */
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); 
             -webkit-tap-highlight-color: transparent;
             font-weight: 600;
             font-size: 0.95rem;
@@ -336,43 +340,33 @@
 
         /* 3D Active State */
         .nav-item.active {
-            /* 3D Gradient Background */
             background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
             color: white;
             
-            /* 3D Elevation Shadows */
             box-shadow: 
                 0 6px 12px -2px rgba(6, 182, 212, 0.4), 
                 0 3px 6px -3px rgba(37, 99, 235, 0.3),
-                inset 0 1px 1px rgba(255, 255, 255, 0.4), /* Top inner light */
-                inset 0 -2px 5px rgba(0, 0, 0, 0.1); /* Bottom inner shadow */
+                inset 0 1px 1px rgba(255, 255, 255, 0.4), 
+                inset 0 -2px 5px rgba(0, 0, 0, 0.1); 
                 
-            /* Lift up effect */
             transform: translateY(-4px) scale(1.02);
         }
 
-        /* Icon Animation in Active State */
         .nav-item.active svg {
             filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
             transform: scale(1.1);
             transition: transform 0.3s ease;
         }
 
-        /* Inactive Hover/Press State */
         .nav-item:not(.active):active {
             transform: scale(0.95);
             background-color: #f1f5f9;
         }
 
-        /* Icon styles */
-        .nav-item svg {
-            transition: all 0.3s ease;
-        }
-
+        .nav-item svg { transition: all 0.3s ease; }
         
-        /* Safe Area Adjustments for Mobile */
+        /* Safe Area Adjustments */
         #mainAppContainer {
-             /* Memberikan ruang di bawah lebih banyak karena floating nav posisinya agak naik */
              padding-bottom: calc(7rem + env(safe-area-inset-bottom));
         }
     </style>
@@ -406,21 +400,21 @@
     </div>
 
     <!-- Kontainer Aplikasi Utama -->
-    <div id="mainAppContainer" class="w-full max-w-2xl bg-white rounded-none md:rounded-2xl shadow-none md:shadow-2xl md:shadow-blue-200/50 p-4 md:p-8 space-y-6 hidden min-h-screen md:min-h-0">
-        <!-- Common Header -->
-        <div class="flex justify-between items-center border-b border-slate-200 pb-4">
+    <div id="mainAppContainer" class="w-full max-w-2xl bg-white rounded-none md:rounded-2xl shadow-none md:shadow-2xl md:shadow-blue-200/50 p-4 pb-24 md:p-8 space-y-6 hidden min-h-screen md:min-h-0">
+        <!-- Common Header (NEW 3D GRADIENT STYLE) -->
+        <div id="topHeader" class="flex justify-between items-center">
             <div class="text-left">
-                <h1 class="text-xl md:text-3xl font-bold text-slate-900">Scan Dispatch</h1>
-                <p class="text-slate-500 text-xs md:text-base mt-1">Resi keluar dari Gudang Depok.</p>
+                <h1 class="text-xl md:text-3xl font-bold text-white drop-shadow-sm">Scan Dispatch</h1>
+                <p class="text-blue-50 text-xs md:text-base mt-1 font-medium">Resi keluar dari Gudang Depok.</p>
             </div>
-            <div class="text-right bg-slate-50 border border-slate-200 rounded-lg p-2 md:p-3">
-                <span class="block text-xs md:text-sm text-slate-500">Halo, <strong id="loggedInUsername" class="text-slate-800"></strong>!</span>
-                <button id="logoutBtn" class="block text-xs md:text-sm text-cyan-600 hover:text-cyan-800 font-medium">Logout</button>
+            <div class="text-right bg-white/20 border border-white/30 rounded-xl p-2 md:p-3 shadow-lg backdrop-blur-md">
+                <span class="block text-xs md:text-sm text-blue-50">Halo, <strong id="loggedInUsername" class="text-white font-bold tracking-wide"></strong>!</span>
+                <button id="logoutBtn" class="block text-xs md:text-sm text-white bg-white/20 hover:bg-white/30 px-3 py-1 rounded-lg mt-1 transition-all shadow-sm font-semibold">Logout</button>
             </div>
         </div>
 
         <!-- MENU 1: SCAN VIEW (Input & Antrian) -->
-        <div id="view-scan" class="space-y-6 pb-20 md:pb-0">
+        <div id="view-scan" class="space-y-6">
             <div class="flex flex-col md:grid md:grid-cols-2 gap-6">
                 <!-- Kolom Kiri: Input -->
                 <div class="space-y-6">
@@ -502,7 +496,7 @@
             <!-- Panel Admin (Included in Scan View) -->
             <div id="adminPanel" class="space-y-4 pt-4 border-t border-slate-200 hidden">
                 <h2 class="text-lg font-semibold text-cyan-600 flex items-center gap-2">
-                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m-3.742 0l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03M12 19.235M12 19.235M12 19.235M12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6zM12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6z" /></svg>
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m-3.742 0l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03M12 19.235M12 19.235M12 19.235M12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6zM12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6z" /></svg>
                     Panel Admin: Daftarkan Pengguna Baru
                 </h2>
                 <div id="registerStatus" class="text-center p-3 rounded-lg text-sm font-medium transition-opacity duration-300 opacity-0"></div>
@@ -540,7 +534,7 @@
         </div>
 
         <!-- MENU 2: HASIL VIEW -->
-        <div id="view-hasil" class="space-y-4 hidden pb-20 md:pb-0">
+        <div id="view-hasil" class="space-y-4 hidden">
             <h2 class="text-lg font-semibold text-cyan-600 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
                 <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z" /></svg>
                 Hasil Scan & Validasi
@@ -621,7 +615,7 @@
     </div>
 
     <!-- Bottom Navigation Bar (Fixed Bottom) -->
-    <div id="bottomNav" class="hidden">
+    <div id="bottomNav" class="glass-panel hidden flex justify-around py-2 z-40">
        <button id="nav-scan" class="nav-item active">
            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5zM13.5 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5z" />
@@ -672,10 +666,7 @@
     <!-- Scanner Modal (FULL SCREEN) -->
     <!-- PERBAIKAN: Menambahkan flex-col di sini, karena dihapus dari CSS -->
     <div id="scanner-container" class="fixed inset-0 bg-black hidden flex-col">
-        <!-- Frame Visual di Tengah Layar -->
-        <div class="scan-frame">
-            <div class="scan-frame-inner"></div>
-        </div>
+        <!-- Frame Visual di Tengah Layar (SUDAH DIHAPUS KOTAK GANDA .scan-frame LAMA) -->
 
         <!-- Floating Controls -->
         <div id="scan-feedback" class=""></div>
@@ -727,7 +718,7 @@
         let html5QrCode;
         let allPicNames = new Set();
         let modalCloseTimer = null; 
-        let audioCtx = null; 
+        let audioCtx; 
         let feedbackTimer = null; 
         let isFlashOn = false; 
         let isScanCooldown = false; 
@@ -830,6 +821,7 @@
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
+            // Tampilkan tombol install jika user belum menginstal
             if (currentUser && currentUser.role === 'Admin') {
                 installAppBtn.classList.remove('hidden');
             }
@@ -868,17 +860,16 @@
                 return;
             }
 
-            // 2. Handle Tab Navigation
+            // 2. Handle Tab Navigation (Hasil -> Scan)
             if (!viewHasil.classList.contains('hidden')) {
                 switchTab('scan');
                 history.pushState({ view: 'scan' }, '', ''); 
                 return;
             }
 
-            // 3. Root Logic (Double press to exit)
+            // 3. Root Logic (Tab Scan) - Double press to exit
             const now = new Date().getTime();
             if (now - lastBackPressTime < 2000) {
-                // Allow exit
                 return; 
             } else {
                 lastBackPressTime = now;
@@ -943,6 +934,7 @@
         testVersionBtn.addEventListener('click', handleTestVersion);
         downloadPdfBtn.addEventListener('click', getHandoverNumberAndGeneratePDF);
         
+        // Navigation Listeners
         navScan.addEventListener('click', () => switchTab('scan'));
         navHasil.addEventListener('click', () => switchTab('hasil'));
 
@@ -968,11 +960,12 @@
         function showMainApp() {
             loginContainer.classList.add('hidden');
             mainAppContainer.classList.remove('hidden');
-            bottomNav.classList.remove('hidden'); 
-            bottomNav.classList.add('flex'); // Ensure flex is added
+            bottomNav.classList.remove('hidden');
+            bottomNav.classList.add('flex'); // Show nav
             loggedInUsernameEl.textContent = currentUser.username;
             if (currentUser.role === 'Admin') {
                 adminPanel.classList.remove('hidden');
+                // Cek apakah prompt install tersedia
                 if (deferredPrompt) {
                      installAppBtn.classList.remove('hidden');
                 }
@@ -981,16 +974,17 @@
             }
             ekspedisiEl.focus();
             
+            // Initial History State for Back Button Logic
             history.pushState({ view: 'scan' }, '', '');
             
             updatePicFilterOptions();
-            switchTab('scan');
+            switchTab('scan'); // Default view
         }
 
         function showLoginApp() {
             mainAppContainer.classList.add('hidden');
-            bottomNav.classList.add('hidden'); 
-            bottomNav.classList.remove('flex');
+            bottomNav.classList.add('hidden');
+            bottomNav.classList.remove('flex'); // Hide nav
             loginContainer.classList.remove('hidden');
         }
         
@@ -1174,6 +1168,7 @@
         }
         
         function addResiToBatch(resiValue) {
+            // Bersihkan resi dari spasi yang tidak disengaja
             const cleanResi = resiValue.trim().replace(/\s/g, '');
             if (!cleanResi) return false;
 
@@ -1271,18 +1266,20 @@
             };
 
             const config = { 
-                fps: 10,  // Reduced FPS for stability
+                fps: 20, // Keep 20 for responsiveness
+                // KOTAK SCAN LEBIH LEBAR
                 qrbox: function(viewfinderWidth, viewfinderHeight) {
-                    let width = Math.floor(viewfinderWidth * 0.9);
-                    let height = Math.floor(viewfinderHeight * 0.25); 
+                    let width = Math.floor(viewfinderWidth * 0.9); // Lebar 90%
+                    let height = Math.floor(viewfinderHeight * 0.3); // Tinggi 30% -> Persegi panjang
                     return { width: width, height: height };
                 },
                 formatsToSupport: [ 
                     Html5QrcodeSupportedFormats.CODE_128, 
                     Html5QrcodeSupportedFormats.QR_CODE
                 ],
+                // Aktifkan kembali experimental features jika didukung
                 experimentalFeatures: {
-                    useBarCodeDetectorIfSupported: false 
+                    useBarCodeDetectorIfSupported: true 
                 },
                 aspectRatio: 1.0 
             };
@@ -1323,7 +1320,7 @@
 
                     await html5QrCode.start(useConfig, config, qrCodeSuccessCallback);
                     
-                    // POST-START OPTIMIZATION
+                    // POST-START OPTIMIZATION: KUALITAS GAMBAR
                     try {
                         const track = html5QrCode.getRunningTrack();
                         if (track) {
@@ -1333,12 +1330,14 @@
                             if (capabilities.torch) {
                                 flashBtn.classList.remove('hidden');
                             }
-
+                            
+                            // FORCE HIGH RESOLUTION (HD/FULL HD)
                             if (capabilities.width && capabilities.height) {
-                                constraints.width = { ideal: 1920 };
-                                constraints.height = { ideal: 1080 };
+                                constraints.width = { ideal: 1280 }; // 720p HD Ideal
+                                constraints.height = { ideal: 720 };
                             }
 
+                            // FORCE CONTINUOUS FOCUS
                             if (capabilities.focusMode && capabilities.focusMode.includes('continuous')) {
                                 if (!constraints.advanced) constraints.advanced = [];
                                 constraints.advanced.push({ focusMode: "continuous" });
@@ -2221,13 +2220,18 @@
             doc.save(`Handover_${hoNumber}.pdf`);
         }
         
-        // --- Audio Logic (Robust) ---
         function playBeep() {
-            if (!audioCtx) initAudioContext();
-            
-            // Try fallback if WebAudio still fails
-            if (!audioCtx) { console.warn("Audio unavailable"); return; }
-            
+            if (!audioCtx) {
+                try {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                } catch (e) {
+                    console.error("Web Audio API tidak didukung.");
+                    return;
+                }
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
             try {
                 const oscillator = audioCtx.createOscillator();
                 const gainNode = audioCtx.createGain();
@@ -2239,7 +2243,7 @@
                 oscillator.start(audioCtx.currentTime);
                 oscillator.stop(audioCtx.currentTime + 0.1); 
             } catch (e) {
-                console.error("Audio error:", e);
+                console.error("Gagal memutar suara beep:", e);
             }
         }
 
@@ -2248,7 +2252,9 @@
                 try {
                     const utterance = new SpeechSynthesisUtterance('OJO MAS');
                     utterance.lang = 'id-ID'; 
-                    utterance.rate = 1.0; 
+                    utterance.rate = 0.95; 
+                    utterance.pitch = 0.9;  
+                    utterance.volume = 1.0; 
                     window.speechSynthesis.speak(utterance);
                 } catch (e) {
                     console.error("Gagal memutar suara 'OJO MAS':", e);
