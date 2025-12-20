@@ -136,7 +136,46 @@
             pointer-events: none;
         }
         
-        /* NOTE: .scan-frame dan turunannya DIHAPUS untuk menghilangkan kotak ganda */
+        /* Panduan Visual Area Scan (Frame) */
+        .scan-frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            height: 250px; /* Tinggi disesuaikan agar persegi panjang */
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.6); /* Gelapkan area luar */
+            z-index: 10000;
+            pointer-events: none;
+        }
+        
+        /* Sudut-sudut frame */
+        .scan-frame::before, .scan-frame::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-color: #06b6d4; /* Warna Cyan */
+            border-style: solid;
+            border-width: 4px;
+        }
+        .scan-frame::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+        .scan-frame::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+        
+        .scan-frame-inner::before, .scan-frame-inner::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-color: #06b6d4;
+            border-style: solid;
+            border-width: 4px;
+        }
+        .scan-frame-inner { width: 100%; height: 100%; position: absolute; top:0; left:0; }
+        .scan-frame-inner::before { top: -2px; right: -2px; border-left: 0; border-bottom: 0; }
+        .scan-frame-inner::after { bottom: -2px; left: -2px; border-right: 0; border-top: 0; }
 
         @keyframes scan-laser {
             0% { top: 10%; opacity: 0; }
@@ -239,33 +278,102 @@
         .sku-header { background-color: #e2e8f0; color: #334155; font-weight: 600; padding: 0.5rem; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem; font-size: 0.875rem; border-bottom: 1px solid #cbd5e1; display: flex; justify-content: space-between; align-items: center; }
         .resi-items-container { background-color: #ffffff; padding: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-        /* Bottom Nav Styles */
+        /* --- BOTTOM NAV MODERN 3D STYLES --- */
+        #bottomNav {
+            /* Positioning & Layout */
+            padding-bottom: env(safe-area-inset-bottom);
+            position: fixed;
+            bottom: 1.5rem; /* Melayang dari bawah */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 400px;
+            height: auto;
+            
+            /* Glassmorphism Effect */
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 1.5rem; /* Rounded-2xl */
+            
+            /* Depth & Shadow */
+            box-shadow: 
+                0 10px 30px -5px rgba(6, 182, 212, 0.15), 
+                0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            
+            z-index: 50;
+            display: none; /* hidden by default, toggled by JS */
+            padding: 0.5rem;
+            gap: 0.75rem;
+        }
+
+        #bottomNav.flex {
+            display: flex;
+        }
+
+        /* Base Nav Item Style */
         .nav-item {
             display: flex;
-            flex-direction: column;
+            flex-direction: row; /* Icon & Text side-by-side */
             align-items: center;
             justify-content: center;
+            gap: 0.5rem;
+            
             color: #64748b; /* slate-500 */
-            width: 50%;
-            transition: all 0.2s ease;
+            width: 100%;
+            height: 3.5rem;
+            border-radius: 1rem; /* rounded-xl */
+            
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); /* Bouncy effect */
             -webkit-tap-highlight-color: transparent;
-        }
-        .nav-item.active {
-            color: #06b6d4; /* cyan-500 */
             font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
         }
+
+        /* 3D Active State */
+        .nav-item.active {
+            /* 3D Gradient Background */
+            background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+            color: white;
+            
+            /* 3D Elevation Shadows */
+            box-shadow: 
+                0 6px 12px -2px rgba(6, 182, 212, 0.4), 
+                0 3px 6px -3px rgba(37, 99, 235, 0.3),
+                inset 0 1px 1px rgba(255, 255, 255, 0.4), /* Top inner light */
+                inset 0 -2px 5px rgba(0, 0, 0, 0.1); /* Bottom inner shadow */
+                
+            /* Lift up effect */
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        /* Icon Animation in Active State */
+        .nav-item.active svg {
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+            transform: scale(1.1);
+            transition: transform 0.3s ease;
+        }
+
+        /* Inactive Hover/Press State */
+        .nav-item:not(.active):active {
+            transform: scale(0.95);
+            background-color: #f1f5f9;
+        }
+
+        /* Icon styles */
         .nav-item svg {
-            margin-bottom: 2px;
+            transition: all 0.3s ease;
         }
+
         
         /* Safe Area Adjustments for Mobile */
-        #bottomNav {
-            padding-bottom: env(safe-area-inset-bottom);
-            height: calc(3.5rem + env(safe-area-inset-bottom));
-        }
         #mainAppContainer {
-             /* Memberikan ruang di bawah agar konten terakhir tidak tertutup nav bar */
-             padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+             /* Memberikan ruang di bawah lebih banyak karena floating nav posisinya agak naik */
+             padding-bottom: calc(7rem + env(safe-area-inset-bottom));
         }
     </style>
 </head>
@@ -394,7 +502,7 @@
             <!-- Panel Admin (Included in Scan View) -->
             <div id="adminPanel" class="space-y-4 pt-4 border-t border-slate-200 hidden">
                 <h2 class="text-lg font-semibold text-cyan-600 flex items-center gap-2">
-                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m-3.742 0l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03M12 19.235M12 19.235M12 19.235M12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6zM12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6z" /></svg>
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m-3.742 0l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03M12 19.235M12 19.235M12 19.235M12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6zM12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6z" /></svg>
                     Panel Admin: Daftarkan Pengguna Baru
                 </h2>
                 <div id="registerStatus" class="text-center p-3 rounded-lg text-sm font-medium transition-opacity duration-300 opacity-0"></div>
@@ -513,18 +621,18 @@
     </div>
 
     <!-- Bottom Navigation Bar (Fixed Bottom) -->
-    <div id="bottomNav" class="fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 flex justify-around items-center z-40 hidden shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
-       <button id="nav-scan" class="nav-item active h-full w-1/2">
-           <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <div id="bottomNav" class="hidden">
+       <button id="nav-scan" class="nav-item active">
+           <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5zM13.5 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5z" />
             </svg>
-           <span class="text-xs">Scan</span>
+           <span class="text-sm tracking-wide">SCANNER</span>
        </button>
-       <button id="nav-hasil" class="nav-item h-full w-1/2">
-           <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+       <button id="nav-hasil" class="nav-item">
+           <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z" />
             </svg>
-           <span class="text-xs">Hasil</span>
+           <span class="text-sm tracking-wide">HASIL</span>
        </button>
     </div>
 
@@ -564,6 +672,11 @@
     <!-- Scanner Modal (FULL SCREEN) -->
     <!-- PERBAIKAN: Menambahkan flex-col di sini, karena dihapus dari CSS -->
     <div id="scanner-container" class="fixed inset-0 bg-black hidden flex-col">
+        <!-- Frame Visual di Tengah Layar -->
+        <div class="scan-frame">
+            <div class="scan-frame-inner"></div>
+        </div>
+
         <!-- Floating Controls -->
         <div id="scan-feedback" class=""></div>
         
@@ -1087,6 +1200,26 @@
             return true; 
         }
         
+        function forceStopCameraStreams() {
+            // Function helper untuk mematikan semua track video aktif di halaman
+            // Ini untuk mengatasi NotReadableError yang bandel
+            const videos = document.querySelectorAll('video');
+            videos.forEach(video => {
+                if (video.srcObject) {
+                    const tracks = video.srcObject.getTracks();
+                    tracks.forEach(track => {
+                        track.stop();
+                        // Important: dispatch ended event to notify listeners
+                        try { video.srcObject.removeTrack(track); } catch(e) {}
+                    });
+                    video.srcObject = null;
+                }
+                // Paksa hapus dari DOM
+                video.src = "";
+                video.remove();
+            });
+        }
+
         // --- SCANNER LOGIC (Fixed for Robustness) ---
         async function startScanner() {
             if (isScannerBusy) return;
@@ -1097,34 +1230,28 @@
             scannerContainer.classList.remove('hidden');
             scannerContainer.classList.add('flex');
             
-            // cleanup first: Stop if scanning, then clear
+            // 1. Force Stop Manual Streams First
+            forceStopCameraStreams();
+
+            // 2. Cleanup Library Instance
             if (html5QrCode) {
                 try {
-                     // Only call stop if it's scanning to prevent errors
-                     // But Html5Qrcode state tracking can be tricky, so we wrap in try-catch
-                     try {
-                        await html5QrCode.stop();
-                     } catch(e) {
-                        // ignore "not running" errors
+                     if (html5QrCode.isScanning) {
+                        await html5QrCode.stop().catch(e => console.log("Stop ignored:", e));
                      }
-                     html5QrCode.clear();
+                     await html5QrCode.clear();
                 } catch (e) {
                     console.log("Cleanup warning", e);
                 }
                 html5QrCode = null;
             }
             
-            // Increased Delay for DOM/Camera release (Crucial for mobile)
-            await new Promise(r => setTimeout(r, 500));
+            // 3. Clear DOM Container manually to be sure
+            document.getElementById('reader').innerHTML = '';
 
-            try {
-                html5QrCode = new Html5Qrcode("reader");
-            } catch (e) {
-                showScannerError("Gagal inisialisasi library scanner.");
-                isScannerBusy = false;
-                return;
-            }
-            
+            // 4. Wait for OS to release camera (Increased delay)
+            await new Promise(r => setTimeout(r, 1000));
+
             const qrCodeSuccessCallback = (decodedText, decodedResult) => {
                 if (isScanCooldown) return;
                 
@@ -1144,12 +1271,8 @@
             };
 
             const config = { 
-                fps: 20, 
-                // UBAH: Kotak scan dibuat persegi panjang melebar
-                // Agar pas dengan barcode resi yang panjang
+                fps: 10,  // Reduced FPS for stability
                 qrbox: function(viewfinderWidth, viewfinderHeight) {
-                    // Lebar 90% dari layar, Tinggi 25% (Persegi Panjang)
-                    // Ini memaksa user mendekatkan kamera ke barcode panjang
                     let width = Math.floor(viewfinderWidth * 0.9);
                     let height = Math.floor(viewfinderHeight * 0.25); 
                     return { width: width, height: height };
@@ -1158,19 +1281,17 @@
                     Html5QrcodeSupportedFormats.CODE_128, 
                     Html5QrcodeSupportedFormats.QR_CODE
                 ],
-                // Fitur eksperimental untuk meningkatkan akurasi (BarcodeDetector native)
                 experimentalFeatures: {
-                    useBarCodeDetectorIfSupported: true
+                    useBarCodeDetectorIfSupported: false 
                 },
                 aspectRatio: 1.0 
             };
             
-            // Simplifikasi config awal agar lolos validasi library (Key hanya 1: facingMode)
-            const cameraConfig = { facingMode: "environment" };
+            // Default Config (Let browser choose best environment cam)
+            const defaultCameraConfig = { facingMode: "environment" };
 
-            // Wrap start in a retry logic
             const attemptStart = async (retryCount = 0) => {
-                // Re-initialize instance if null (because we might have destroyed it in retry)
+                // Re-initialize instance if null
                 if (!html5QrCode) {
                      try {
                         html5QrCode = new Html5Qrcode("reader");
@@ -1182,41 +1303,54 @@
                 }
 
                 try {
-                    await html5QrCode.start(cameraConfig, config, qrCodeSuccessCallback);
+                    // Fallback Strategy: If retrying (retryCount > 0), try forcing specific camera ID if available
+                    // This bypasses generic "facingMode" issues on Android
+                    let useConfig = defaultCameraConfig;
                     
-                    // POST-START OPTIMIZATION:
-                    // Upgrade kualitas kamera SETELAH jalan untuk bypass validasi awal library
+                    if (retryCount > 0) {
+                        try {
+                            const devices = await Html5Qrcode.getCameras();
+                            if (devices && devices.length) {
+                                // Try to find a back camera
+                                const backCamera = devices.find(device => device.label.toLowerCase().includes('back') || device.label.toLowerCase().includes('rear'));
+                                if (backCamera) {
+                                    useConfig = { deviceId: { exact: backCamera.id } };
+                                    console.log("Retrying with specific camera ID:", backCamera.label);
+                                }
+                            }
+                        } catch(e) { console.log("Camera list fetch failed", e); }
+                    }
+
+                    await html5QrCode.start(useConfig, config, qrCodeSuccessCallback);
+                    
+                    // POST-START OPTIMIZATION
                     try {
                         const track = html5QrCode.getRunningTrack();
                         if (track) {
                             const capabilities = track.getCapabilities();
                             const constraints = {};
                             
-                            // 1. Force Torch/Flash Button Visibility
                             if (capabilities.torch) {
                                 flashBtn.classList.remove('hidden');
                             }
 
-                            // 2. Upgrade Resolution (Coba Full HD)
                             if (capabilities.width && capabilities.height) {
                                 constraints.width = { ideal: 1920 };
                                 constraints.height = { ideal: 1080 };
                             }
 
-                            // 3. Force Focus Continuous (Agar tajam)
                             if (capabilities.focusMode && capabilities.focusMode.includes('continuous')) {
                                 if (!constraints.advanced) constraints.advanced = [];
                                 constraints.advanced.push({ focusMode: "continuous" });
                             }
 
-                            // Terapkan constraint tambahan langsung ke track
                             if (Object.keys(constraints).length > 0) {
                                 await track.applyConstraints(constraints)
-                                    .catch(e => console.log("Resolution/Focus upgrade failed (non-fatal):", e));
+                                    .catch(e => console.log("Focus upgrade failed (non-fatal):", e));
                             }
                         }
                     } catch(e) {
-                        console.log("Post-start optimization error:", e);
+                        console.log("Optimization warning:", e);
                     }
                     
                     isScannerBusy = false;
@@ -1224,20 +1358,18 @@
                 } catch (err) {
                     console.error(`Start attempt ${retryCount} failed:`, err);
 
-                    // Check for NotReadableError (Camera busy/in use)
-                    // Retry up to 3 times
                     if ((err.name === 'NotReadableError' || err.message?.includes('NotReadableError')) && retryCount < 2) {
-                        showStatus(`Kamera sibuk, mencoba lagi (${retryCount + 1}/3)...`, "loading");
+                        showStatus(`Kamera sibuk, reset... (${retryCount + 1}/3)`, "loading");
                         
-                        // Destroy instance to ensure lock is released
+                        forceStopCameraStreams(); 
+
                         if (html5QrCode) {
                             try { await html5QrCode.clear(); } catch(e) {}
                             html5QrCode = null;
                         }
 
-                        await new Promise(r => setTimeout(r, 2000)); // Wait 2s
+                        await new Promise(r => setTimeout(r, 2500)); // Wait even longer (2.5s)
                         
-                        // Check if user closed scanner during wait
                         if (scannerContainer.classList.contains('hidden')) {
                             console.log("Scanner closed by user during retry.");
                             isScannerBusy = false;
@@ -1247,7 +1379,6 @@
                         return attemptStart(retryCount + 1);
                     }
 
-                    // JIKA GAGAL TOTAL: Jangan tutup scanner! Tampilkan error di layar.
                     let errorText = "Gagal akses kamera.";
                     if (err.name === 'NotAllowedError') {
                         errorText = "Izin kamera ditolak. Silakan izinkan di pengaturan.";
@@ -1260,7 +1391,6 @@
                     }
 
                     showScannerError(errorText);
-                    // stopScanner(); // HAPUS INI agar modal tidak tertutup
                     isScannerBusy = false;
                 }
             };
@@ -1279,24 +1409,21 @@
                 try {
                     if (isFlashOn) { await toggleFlash(true).catch(() => {}); }
                     
-                    // Catch "not running" errors explicitly
-                    await html5QrCode.stop().catch(err => {
-                        // It's safe to ignore "not running" errors
-                        if (err?.message?.includes("not running") || err?.message?.includes("not started")) {
-                            return; 
-                        }
-                        console.warn("Stop warning:", err);
-                    });
+                    if(html5QrCode.isScanning) {
+                         await html5QrCode.stop().catch(err => {
+                            console.warn("Stop warning:", err);
+                        });
+                    }
                     
-                    html5QrCode.clear();
+                    await html5QrCode.clear();
                 } catch (err) {
-                    console.warn("Stop routine warning:", err); // Warn instead of error
+                    console.warn("Stop routine warning:", err); 
                 }
                 html5QrCode = null;
             }
             scannerContainer.classList.add('hidden');
             scannerContainer.classList.remove('flex');
-            scannerErrorContainer.classList.add('hidden'); // Reset error
+            scannerErrorContainer.classList.add('hidden'); 
             isScannerBusy = false;
         }
 
@@ -2123,9 +2250,11 @@
                     utterance.lang = 'id-ID'; 
                     utterance.rate = 1.0; 
                     window.speechSynthesis.speak(utterance);
-                } catch (e) {}
+                } catch (e) {
+                    console.error("Gagal memutar suara 'OJO MAS':", e);
+                }
             } else {
-                if (!audioCtx) initAudioContext();
+                console.warn("Speech Synthesis tidak didukung browser ini.");
                 if (!audioCtx) return;
                 try {
                     const oscillator = audioCtx.createOscillator();
@@ -2137,7 +2266,9 @@
                     gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
                     oscillator.start(audioCtx.currentTime);
                     oscillator.stop(audioCtx.currentTime + 0.2);
-                } catch (e) {}
+                } catch (e) {
+                    console.error("Gagal memutar suara error fallback:", e);
+                }
             }
         }
 
