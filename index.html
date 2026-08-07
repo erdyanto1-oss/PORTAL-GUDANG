@@ -396,10 +396,19 @@
                                     <option value="LAIN-LAIN">LAIN-LAIN</option>
                                 </select>
                             </div>
+                            
+                            <!-- TAMBAHAN BARU: DROPDOWN SKU FAST MOVING -->
                             <div>
-                                <label for="sku" class="block text-sm font-medium text-slate-600 mb-1">Input SKU</label>
+                                <label for="sku-dropdown" class="block text-sm font-medium text-slate-600 mb-1">Pilih SKU Fast Moving</label>
+                                <select id="sku-dropdown" class="w-full bg-white border-2 border-blue-400 rounded-lg px-3 py-3 focus:ring-2 focus:ring-blue-600 outline-none transition duration-200 mb-2 font-bold text-slate-900 shadow-sm cursor-pointer text-base">
+                                    <option value="" class="bg-slate-200 text-slate-700 font-bold">-- Ketik Manual / Pilih SKU --</option>
+                                    <option value="loading" class="bg-white text-slate-800">Memuat daftar SKU...</option>
+                                </select>
+                            
+                                <label for="sku" class="block text-sm font-medium text-slate-600 mb-1 mt-2">Atau Ketik SKU Manual</label>
                                 <input type="text" id="sku" name="sku" required placeholder="SKU untuk batch ini" enterkeyhint="next" class="w-full bg-slate-100 border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-cyan-500 outline-none transition duration-200">
                             </div>
+                            
                         </div>
                     </div>
                      <!-- Langkah 2 -->
@@ -419,6 +428,7 @@
                         </div>
                     </div>
                 </div>
+                
                 <!-- Kolom Kanan: Antrian (Langkah 3) -->
                 <div class="flex flex-col">
                     <h2 class="text-lg font-semibold text-cyan-600 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
@@ -444,7 +454,7 @@
             <!-- Panel Admin (Included in Scan View) -->
             <div id="adminPanel" class="space-y-4 pt-4 border-t border-slate-200 hidden">
                 <h2 class="text-lg font-semibold text-cyan-600 flex items-center gap-2">
-                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m-3.742 0l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03M12 19.235M12 19.235M12 19.235M12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6zM12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6z" /></svg>
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m-3.742 0l.001.03m-.001-.03l-.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03m0 0l.001.03M12 19.235M12 19.235M12 19.235M12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6zM12 6c0-1.108.892-2 2-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM12 6c0-1.108-.892-2-2-2H8a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V6z" /></svg>
                     Panel Admin: Daftarkan Pengguna Baru
                 </h2>
                 <div id="registerStatus" class="text-center p-3 rounded-lg text-sm font-medium transition-opacity duration-300 opacity-0"></div>
@@ -634,7 +644,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
             </svg>
             <svg id="flash-icon-on" class="w-6 h-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.125v2.25m-4.47 4.47-1.591 1.591M1.125 10.5h2.25m4.47 4.47 1.591 1.591M10.5 19.875v2.25m4.47-4.47 1.591-1.591M19.875 10.5h2.25m-4.47-4.47-1.591-1.591M10.5 5.625a4.875 4.875 0 1 0 0 9.75 4.875 4.875 0 0 0 0-9.75z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.125v2.25m-4.47 4.47-1.591 1.591M1.125 10.5h2.25m4.47 4.47 1.591 1.591M10.5 19.875v2.25m4.47-4.47-1.591-1.591M19.875 10.5h2.25m-4.47-4.47-1.591-1.591M10.5 5.625a4.875 4.875 0 1 0 0 9.75 4.875 4.875 0 0 0 0-9.75z" />
             </svg>
         </button>
         
@@ -684,7 +694,10 @@
         const loggedInUsernameEl = document.getElementById('loggedInUsername');
         const logoutBtn = document.getElementById('logoutBtn');
         const ekspedisiEl = document.getElementById('ekspedisi');
+        
+        const skuDropdownEl = document.getElementById('sku-dropdown'); // ELEMEN BARU
         const skuEl = document.getElementById('sku');
+        
         const resiEl = document.getElementById('resi');
         const scanBtn = document.getElementById('scanBtn');
         const resiListEl = document.getElementById('resi-list');
@@ -827,9 +840,40 @@
         // --- Event Listeners ---
         loginForm.addEventListener('submit', handleLogin);
         logoutBtn.addEventListener('click', handleLogout);
+        
+        // EVENT UNTUK SKU DAN DROPDOWN
         skuEl.addEventListener('input', () => { skuEl.value = skuEl.value.toUpperCase(); });
         skuEl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); resiEl.focus(); } });
-        ekspedisiEl.addEventListener('change', () => skuEl.focus());
+        
+        // LOGIKA DROPDOWN SKU
+        skuDropdownEl.addEventListener('change', (e) => {
+            const selectedSku = e.target.value;
+            if (selectedSku && selectedSku !== 'loading') {
+                skuEl.value = selectedSku;
+                // Kunci input manual
+                skuEl.readOnly = true;
+                skuEl.classList.add('bg-slate-200', 'cursor-not-allowed', 'text-slate-500');
+                skuEl.classList.remove('bg-slate-100');
+                // Fokus otomatis ke resi
+                resiEl.focus();
+            } else {
+                skuEl.value = '';
+                // Buka input manual
+                skuEl.readOnly = false;
+                skuEl.classList.remove('bg-slate-200', 'cursor-not-allowed', 'text-slate-500');
+                skuEl.classList.add('bg-slate-100');
+                // Fokus ke ketik manual
+                skuEl.focus();
+            }
+        });
+        
+        ekspedisiEl.addEventListener('change', () => {
+            if(skuDropdownEl.value && skuDropdownEl.value !== 'loading') {
+                resiEl.focus();
+            } else {
+                skuEl.focus();
+            }
+        });
         
         resiForm.addEventListener('submit', (e) => {
             e.preventDefault(); 
@@ -903,6 +947,45 @@
             }
         }
 
+        // FUNGSI MENGAMBIL SKU DARI DATABASE
+        async function fetchFastMovingSKUs() {
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    cache: 'no-cache',
+                    redirect: 'follow',
+                    body: JSON.stringify({ action: 'getFastMovingSKU' })
+                });
+                const result = await response.json();
+                if (result.result === 'success') {
+                    populateSkuDropdown(result.data);
+                } else {
+                    skuDropdownEl.innerHTML = '<option value="">-- Gagal memuat, ketik manual --</option>';
+                }
+            } catch (error) {
+                console.error("Gagal load SKU Fast Moving:", error);
+                skuDropdownEl.innerHTML = '<option value="">-- Gagal memuat, ketik manual --</option>';
+            }
+        }
+
+        function populateSkuDropdown(skus) {
+            skuDropdownEl.innerHTML = '<option value="" class="bg-slate-200 text-slate-700 font-bold">-- Ketik Manual / Pilih SKU --</option>';
+            skus.forEach((sku, index) => {
+                if(sku) {
+                    const opt = document.createElement('option');
+                    opt.value = sku;
+                    opt.textContent = sku;
+                    // Styling warna selang-seling (Zebra)
+                    if (index % 2 === 0) {
+                        opt.className = 'bg-white text-slate-900 font-semibold';
+                    } else {
+                        opt.className = 'bg-blue-100 text-blue-900 font-semibold';
+                    }
+                    skuDropdownEl.appendChild(opt);
+                }
+            });
+        }
+
         function showMainApp() {
             loginContainer.classList.add('hidden');
             mainAppContainer.classList.remove('hidden');
@@ -918,6 +1001,10 @@
             } else {
                 adminPanel.classList.add('hidden');
             }
+            
+            // Panggil fungsi mengambil List Dropdown saat login sukses/sudah login
+            fetchFastMovingSKUs();
+
             ekspedisiEl.focus();
             
             // Initial History State for Back Button Logic
@@ -1590,7 +1677,16 @@
             resiListEl.append(initialResiMessage);
             if(initialResiMessage) initialResiMessage.style.display = 'block';
             updateResiCount();
+            
+            // RESET DROPDOWN DAN INPUT SKU
+            if (skuDropdownEl) {
+                skuDropdownEl.value = '';
+            }
             skuEl.value = ''; 
+            skuEl.readOnly = false;
+            skuEl.classList.remove('bg-slate-200', 'cursor-not-allowed', 'text-slate-500');
+            skuEl.classList.add('bg-slate-100');
+            
             ekspedisiEl.value = ''; 
             ekspedisiEl.focus(); 
             if (fullReset && !silent) {
